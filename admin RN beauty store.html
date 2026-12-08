@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kasir & Admin Toko Kosmetik</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f4f6f9; color: #1e293b; }
+    header { background: #be185d; color: #fff; padding: 14px 16px; }
+    header h1 { margin: 0; font-size: 18px; }
+    header p { margin: 4px 0 0; font-size: 12px; opacity: 0.9; }
+    nav { display: flex; background: #fff; border-bottom: 1px solid #e2e8f0; overflow-x: auto; }
+    nav button { flex: 1; padding: 12px 10px; border: none; background: none; font-weight: 600; font-size: 13px; color: #64748b; cursor: pointer; white-space: nowrap; }
+    nav button.active { color: #be185d; border-bottom: 3px solid #be185d; }
+    .container { padding: 14px; max-width: 900px; margin: auto; }
+    .card { background: #fff; border-radius: 10px; padding: 14px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .card h2 { margin: 0 0 10px; font-size: 15px; color: #0f172a; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    input, select { width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; }
+    button.btn { background: #be185d; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    button.btn-sec { background: #0f172a; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+    button.btn-wa { background: #16a34a; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    button.btn-bt { background: #2563eb; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { background: #f8fafc; font-weight: 600; }
+    .product-item { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 11px; background: #fce7f3; color: #be185d; font-weight: 600; }
+    .hidden { display: none; }
+    .receipt { background: #fff; border: 1px dashed #94a3b8; padding: 14px; font-family: monospace; font-size: 12px; white-space: pre-wrap; max-width: 320px; margin: 10px auto; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-box { background: #fdf2f8; padding: 10px; border-radius: 8px; text-align: center; }
+    .stat-box strong { display: block; font-size: 15px; color: #be185d; }
+    @media print {
+      body * { visibility: hidden; }
+      #receiptArea, #receiptArea * { visibility: visible; }
+      #receiptArea { position: absolute; left: 0; top: 0; width: 100%; border: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 id="headerStoreName">TOKO KOSMETIK CANTIK</h1>
+  <p id="headerDate">Memuat tanggal...</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('kasir', this)">Kasir</button>
+  <button onclick="showTab('produk', this)">Produk & Harga</button>
+  <button onclick="showTab('mitra', this)">Data Mitra</button>
+  <button onclick="showTab('laporan', this)">Laporan</button>
+  <button onclick="showTab('toko', this)">Profil Toko</button>
+</nav>
+
+<div class="container">
+  <!-- TAB KASIR -->
+  <div id="tab-kasir">
+    <div class="card">
+      <h2>1. Pilih Pembeli / Level Harga</h2>
+      <div class="grid">
+        <select id="kasirMitra" onchange="updateLevelFromMitra()">
+          <option value="">-- Pelanggan Umum (Eceran) --</option>
+        </select>
+        <select id="kasirLevel" onchange="renderKasirProducts()">
+          <option value="eceran">Level: Eceran</option>
+          <option value="reseller">Level: Reseller</option>
+          <option value="agen">Level: Agen</option>
+          <option value="distributor">Level: Distributor</option>
+        </select>
+      </div>
+      <input type="text" id="searchProduk" placeholder="Cari nama produk atau shade..." onkeyup="renderKasirProducts()" />
+      <div id="kasirProductList" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Keranjang & Pembayaran</h2>
+      <div id="cartList">Keranjang masih kosong.</div>
+      <hr style="border:0;border-top:1px solid #e2e8f0;margin:10px 0;">
+      <div style="display:flex;justify-content:space-between;font-weight:bold;font-size:15px;margin-bottom:10px;">
+        <span>Total Bayar:</span>
+        <span id="cartTotal">Rp 0</span>
+      </div>
+      <div class="grid">
+        <select id="payMethod" onchange="togglePayFields()">
+          <option value="Tunai">Tunai</option>
+          <option value="QRIS">QRIS</option>
+          <option value="Transfer Bank">Transfer Bank</option>
+        </select>
+        <div id="tunaiBox">
+          <input type="number" id="cashReceived" placeholder="Uang diterima (Rp)" onkeyup="calcChange()" />
+        </div>
+        <div id="bankBox" class="hidden">
+          <input type="text" id="bankName" placeholder="Nama Bank (misal: BCA / BRI)" />
+        </div>
+      </div>
+      <p id="changeText" style="font-size:13px;font-weight:600;color:#16a34a;margin:4px 0 10px;">Kembalian: Rp 0</p>
+      <button class="btn" style="width:100%;" onclick="checkout()">Selesaikan Transaksi & Buat Struk</button>
+    </div>
+
+    <!-- PRATINJAU STRUK -->
+    <div id="receiptCard" class="card hidden">
+      <h2>Struk Transaksi & Cetak Bluetooth</h2>
+      <div class="grid">
+        <select id="paperSize" onchange="refreshReceiptPreview()">
+          <option value="32">Ukuran Kertas: 58mm</option>
+          <option value="48">Ukuran Kertas: 80mm</option>
+        </select>
+        <button class="btn-bt" onclick="connectBluetoothPrinter()">1. Hubungkan Printer BT</button>
+      </div>
+      <div id="btStatus" style="font-size:12px;color:#475569;margin-bottom:8px;">Status Printer: Belum terhubung</div>
+      <div id="receiptArea" class="receipt"></div>
+      <div class="grid">
+        <button class="btn-bt" onclick="printBluetooth()">Cetak ke Bluetooth</button>
+        <button class="btn-sec" onclick="window.print()">Cetak Standar / PDF</button>
+        <button class="btn-wa" onclick="sendWhatsApp()">Kirim Nota WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB PRODUK -->
+  <div id="tab-produk" class="hidden">
+    <div class="card">
+      <h2>Tambah / Edit Produk Kosmetik</h2>
+      <div class="grid">
+        <input type="text" id="pNama" placeholder="Nama Produk & Shade" />
+        <input type="text" id="pExp" placeholder="Expired (misal: 12/2027)" />
+        <input type="number" id="pStok" placeholder="Stok (pcs)" />
+        <input type="number" id="pModal" placeholder="Harga Modal" />
+        <input type="number" id="pDist" placeholder="Harga Distributor" />
+        <input type="number" id="pAgen" placeholder="Harga Agen" />
+        <input type="number" id="pRes" placeholder="Harga Reseller" />
+        <input type="number" id="pEcer" placeholder="Harga Eceran" />
+      </div>
+      <button class="btn" onclick="addProduct()">Simpan Produk</button>
+    </div>
+    <div class="card">
+      <h2>Daftar Stok & Harga Bertingkat</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Produk</th><th>Stok</th><th>Exp</th><th>Dist</th><th>Agen</th><th>Reseller</th><th>Eceran</th><th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="productTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB MITRA -->
+  <div id="tab-mitra" class="hidden">
+    <div class="card">
+      <h2>Tambah Data Mitra</h2>
+      <div class="grid">
+        <input type="text" id="mNama" placeholder="Nama Mitra / Toko" />
+        <select id="mLevel">
+          <option value="distributor">Distributor</option>
+          <option value="agen">Agen</option>
+          <option value="reseller">Reseller</option>
+        </select>
+        <input type="text" id="mWa" placeholder="No. WhatsApp (628xxx)" />
+        <input type="text" id="mKota" placeholder="Alamat / Kota" />
+      </div>
+      <button class="btn" onclick="addMitra()">Simpan Mitra</button>
+    </div>
+    <div class="card">
+      <h2>Daftar Mitra Terdaftar</h2>
+      <table>
+        <thead><tr><th>Nama</th><th>Level</th><th>WhatsApp</th><th>Kota</th><th>Aksi</th></tr></thead>
+        <tbody id="mitraTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB LAPORAN -->
+  <div id="tab-laporan" class="hidden">
+    <div class="stats">
+      <div class="stat-box"><span>Transaksi</span><strong id="statCount">0</strong></div>
+      <div class="stat-box"><span>Total Omzet</span><strong id="statOmzet">Rp 0</strong></div>
+      <div class="stat-box"><span>Laba Bersih</span><strong id="statLaba">Rp 0</strong></div>
+    </div>
+    <div class="card">
+      <h2>Riwayat Transaksi</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Nota</th><th>Waktu</th><th>Pembeli</th><th>Level</th><th>Total</th><th>Metode</th></tr></thead>
+          <tbody id="salesTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB PROFIL TOKO -->
+  <div id="tab-toko" class="hidden">
+    <div class="card">
+      <h2>Identitas Toko (Tampil di Atas Struk)</h2>
+      <div class="grid">
+        <input type="text" id="sNama" placeholder="Nama Toko Kosmetik" />
+        <input type="text" id="sHp" placeholder="Nomor HP / WA Toko" />
+      </div>
+      <input type="text" id="sAlamat" placeholder="Alamat Lengkap Toko" style="margin-bottom:10px;" />
