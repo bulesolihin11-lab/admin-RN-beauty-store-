@@ -3,15 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RN Beauty Store - Kasir & Admin</title>
-<link rel="icon" href="1796693110020.jpg">
-<link rel="apple-touch-icon" href="1796693110020.jpg">
+<title>RN Beauty Store - Kasir & Resi</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23111' stroke='%23eab308' stroke-width='4'/><text x='50' y='63' font-family='serif' font-size='40' font-weight='bold' fill='%23eab308' text-anchor='middle'>RN</text></svg>">
 <style>
 *{box-sizing:border-box;font-family:sans-serif}
 body{margin:0;background:#f1f5f9;color:#1e293b}
-header{background:#be185d;color:#fff;padding:12px 15px}
+header{background:#be185d;color:#fff;padding:12px 15px;display:flex;align-items:center;gap:12px}
 header h1{margin:0;font-size:17px}
-header p{margin:3px 0 0;font-size:12px}
+header p{margin:3px 0 0;font-size:12px;opacity:.95}
+.logo-rn{width:52px;height:52px;border-radius:50%;background:#111;border:2px solid #facc15;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#facc15;font-family:serif;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.logo-rn b{font-size:20px;line-height:1;letter-spacing:1px}
+.logo-rn span{font-size:6px;letter-spacing:1px;margin-top:2px;font-family:sans-serif}
 nav{display:flex;background:#fff;border-bottom:1px solid #cbd5e1;overflow-x:auto}
 nav button{flex:1;padding:11px 8px;border:none;background:none;font-weight:700;font-size:12px;color:#64748b;white-space:nowrap}
 nav button.active{color:#be185d;border-bottom:3px solid #be185d}
@@ -19,353 +21,98 @@ nav button.active{color:#be185d;border-bottom:3px solid #be185d}
 .card{background:#fff;border-radius:8px;padding:12px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
-input,select{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px}
 .btn{background:#be185d;color:#fff;border:none;padding:9px 12px;border-radius:6px;font-weight:700;font-size:13px}
 .btn-g{background:#16a34a;color:#fff;border:none;padding:9px 12px;border-radius:6px;font-weight:700;font-size:13px}
 .btn-b{background:#2563eb;color:#fff;border:none;padding:9px 12px;border-radius:6px;font-weight:700;font-size:13px}
+.btn-o{background:#ea580c;color:#fff;border:none;padding:9px 12px;border-radius:6px;font-weight:700;font-size:13px}
 .btn-d{background:#0f172a;color:#fff;border:none;padding:9px 12px;border-radius:6px;font-weight:700;font-size:13px}
 .qbtn{padding:4px 10px;border:1px solid #cbd5e1;background:#f8fafc;border-radius:4px;font-weight:700}
 .item{border:1px solid #e2e8f0;border-radius:6px;padding:9px;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .hide{display:none}
-.struk{background:#fff;border:1px dashed #64748b;padding:12px;font-family:monospace;font-size:12px;white-space:pre-wrap;max-width:300px;margin:10px auto}
+.struk{background:#fff;border:1px dashed #64748b;padding:12px;font-family:monospace;font-size:12px;white-space:pre-wrap;max-width:320px;margin:10px auto}
+.resi{background:#fff;border:2px solid #000;padding:12px;font-size:12px;max-width:360px;margin:10px auto;color:#000}
 table{width:100%;border-collapse:collapse;font-size:12px}
 th,td{padding:6px;border-bottom:1px solid #e2e8f0;text-align:left}
-@media print{body *{visibility:hidden}#areaStruk,#areaStruk *{visibility:visible}#areaStruk{position:absolute;left:0;top:0;width:100%;border:none}}
+@media print{body *{visibility:hidden}#pZone,#pZone *{visibility:visible}#pZone{position:absolute;left:0;top:0;width:100%}}
 </style>
 </head>
 <body>
-
 <header>
-  <img src="1796693110020.jpg" alt="Logo" style="width:52px;height:52px;border-radius:50%;object-fit:cover;margin-bottom:6px;background:#fff;padding:2px;">
-  <h1 id="tNama">RN BEAUTY STORE</h1>
-  <p id="tTgl">Loading...</p>
+  <div class="logo-rn"><b>RN</b><span>BEAUTY</span></div>
+  <div>
+    <h1 id="tNama">RN BEAUTY STORE</h1>
+    <p id="tTgl">Loading...</p>
+  </div>
 </header>
-
 <nav>
-  <button id="b-kasir" class="active" onclick="tab('kasir')">Kasir</button>
+  <button id="b-kasir" class="active" onclick="tab('kasir')">Kasir & Resi</button>
   <button id="b-produk" onclick="tab('produk')">Barang & Stok</button>
   <button id="b-mitra" onclick="tab('mitra')">Mitra</button>
   <button id="b-laporan" onclick="tab('laporan')">Laporan</button>
   <button id="b-toko" onclick="tab('toko')">Toko</button>
 </nav>
-
 <div class="box">
   <div id="p-kasir">
     <div class="card">
-      <div class="row">
-        <strong>1. Pilih Jalur & Pembeli</strong>
-        <button class="btn" style="padding:5px 9px;font-size:11px" onclick="tab('produk')">+ Tambah Barang</button>
-      </div>
+      <div class="row"><strong>1. Pilih Jalur & Pembeli</strong><button class="btn" style="padding:5px 9px;font-size:11px" onclick="tab('produk')">+ Tambah Barang</button></div>
       <div class="grid">
-        <select id="kChannel" onchange="cekChannel()">
-          <option value="Toko Offline">Jalur: Toko Offline / WA</option>
-          <option value="Shopee">Online: Shopee</option>
-          <option value="TikTok Shop">Online: TikTok Shop</option>
-          <option value="Tokopedia">Online: Tokopedia</option>
-          <option value="Lazada">Online: Lazada</option>
-        </select>
-        <select id="kLevel" onchange="renderKasir()">
-          <option value="ecer">Harga: Eceran</option>
-          <option value="res">Harga: Reseller</option>
-          <option value="agen">Harga: Agen</option>
-          <option value="dist">Harga: Distributor</option>
-        </select>
+        <select id="kChannel" onchange="cekCh()"><option value="Toko Offline">Jalur: Toko Offline / WA</option><option value="Shopee">Online: Shopee</option><option value="TikTok Shop">Online: TikTok Shop</option><option value="Tokopedia">Online: Tokopedia</option><option value="Lazada">Online: Lazada</option></select>
+        <select id="kLevel" onchange="rKasir()"><option value="ecer">Harga: Eceran</option><option value="res">Harga: Reseller</option><option value="agen">Harga: Agen</option><option value="dist">Harga: Distributor</option></select>
       </div>
-      <div class="grid">
-        <select id="kMitra" onchange="pilihMitra()"><option value="">Umum (Eceran)</option></select>
-        <input id="noResi" class="hide" placeholder="No. Pesanan / Resi (Opsional)">
+      <div id="bOff" class="grid"><select id="kMitra" onchange="pMitra()"><option value="">Umum (Eceran)</option></select></div>
+      <div id="bOn" class="hide">
+        <div class="grid"><input id="noResi" placeholder="No. Resi / Pesanan"><input id="kurir" placeholder="Ekspedisi (SPX/J&T/JNE)"></div>
+        <div class="grid"><input id="nPen" placeholder="Nama Pembeli Online"><input id="hPen" placeholder="No. HP Penerima"></div>
+        <textarea id="aPen" rows="2" placeholder="Alamat Lengkap Penerima" style="margin-bottom:8px"></textarea>
       </div>
-      <input id="cari" placeholder="Cari produk..." oninput="renderKasir()">
-      <div id="listKasir" style="margin-top:8px"></div>
+      <input id="cari" placeholder="Cari produk..." oninput="rKasir()">
+      <div id="lKasir" style="margin-top:8px"></div>
     </div>
-        <div class="card">
+    <div class="card">
       <strong>2. Keranjang & Quantity</strong>
-      <div id="listCart" style="margin:8px 0;font-size:13px">Keranjang kosong.</div>
-      <div class="row" style="border-top:1px solid #e2e8f0;padding-top:8px">
-        <strong>Total Bayar:</strong>
-        <strong id="totBayar" style="font-size:16px;color:#be185d">Rp 0</strong>
-      </div>
+      <div id="lCart" style="margin:8px 0;font-size:13px">Keranjang kosong.</div>
+      <div class="row" style="border-top:1px solid #e2e8f0;padding-top:8px"><strong>Total Bayar:</strong><strong id="tBayar" style="font-size:16px;color:#be185d">Rp 0</strong></div>
       <div class="grid">
-        <select id="metode" onchange="cekMetode()">
-          <option value="Tunai">Tunai</option>
-          <option value="QRIS">QRIS</option>
-          <option value="Transfer Bank">Transfer Bank</option>
-          <option value="Saldo Marketplace">Saldo Shopee / TikTok</option>
-        </select>
-        <input type="number" id="uang" placeholder="Uang diterima" oninput="hitungKembali()">
-        <input type="text" id="bank" class="hide" placeholder="Nama Bank (BCA/BRI)">
+        <select id="metode" onchange="cekMet()"><option value="Tunai">Tunai</option><option value="QRIS">QRIS</option><option value="Transfer Bank">Transfer Bank</option><option value="Saldo Shopee/TikTok">Saldo Shopee / TikTok</option><option value="COD Marketplace">COD Marketplace</option></select>
+        <input type="number" id="uang" placeholder="Uang diterima" oninput="hKembali()">
+        <input id="bank" class="hide" placeholder="Nama Bank (BCA/BRI)">
       </div>
-      <div id="infoKembali" style="font-size:13px;font-weight:700;color:#16a34a;margin-bottom:8px">Kembalian: Rp 0</div>
-      <button class="btn" style="width:100%" onclick="bayar()">Selesaikan Transaksi & Struk</button>
+      <div id="iKembali" style="font-size:13px;font-weight:700;color:#16a34a;margin-bottom:8px">Kembalian: Rp 0</div>
+      <button class="btn" style="width:100%" onclick="bayar()">Selesaikan Transaksi & Cetak</button>
     </div>
-
     <div id="boxStruk" class="card hide">
-      <strong>Struk & Cetak Bluetooth</strong>
+      <strong>Cetak Struk Kasir / Label Resi Shopee</strong>
       <div class="grid" style="margin-top:8px">
-        <select id="lebar" onchange="tampilStruk()">
-          <option value="32">Kertas 58mm</option>
-          <option value="48">Kertas 80mm</option>
-        </select>
-        <button class="btn-b" onclick="konekBT()">Hubungkan BT</button>
+        <select id="mCetak" onchange="tStruk()"><option value="struk">Mode: Struk Kasir Biasa</option><option value="resi">Mode: Label Resi Shopee (A6)</option></select>
+        <select id="lebar" onchange="tStruk()"><option value="32">Kertas 58mm</option><option value="48">Kertas 80mm / Resi</option></select>
       </div>
-      <div id="stBT" style="font-size:11px;color:#475569">Printer BT: Belum terhubung</div>
-      <div style="text-align:center;margin-top:8px;"><img src="1796693110020.jpg" style="width:65px;height:65px;object-fit:contain;"></div>
-      <div id="areaStruk" class="struk"></div>
-      <div class="grid">
-        <button class="btn-b" onclick="cetakBT()">Cetak Bluetooth</button>
-        <button class="btn-d" onclick="window.print()">Cetak PDF</button>
-        <button class="btn-g" onclick="kirimWA()">Kirim WhatsApp</button>
+      <div class="grid"><button class="btn-b" onclick="konekBT()">Hubungkan Printer BT</button><div id="stBT" style="font-size:11px;color:#475569;display:flex;align-items:center">BT: Belum terhubung</div></div>
+      <div id="pZone">
+        <div id="vStruk">
+          <div style="display:flex;justify-content:center;margin-top:8px"><div class="logo-rn"><b>RN</b><span>BEAUTY</span></div></div>
+          <div id="aStruk" class="struk"></div>
+        </div>
+        <div id="vResi" class="resi hide"></div>
       </div>
+      <div class="grid"><button class="btn-o" onclick="cetakBT()">Print Bluetooth</button><button class="btn-d" onclick="window.print()">Print Label A6 / PDF</button><button class="btn-g" onclick="kirimWA()">Kirim WhatsApp</button></div>
     </div>
   </div>
-
   <div id="p-produk" class="hide">
     <div class="card">
       <div class="row"><strong>Tambah Barang & Quantity</strong><button class="btn-d" style="padding:5px 9px;font-size:11px" onclick="tab('kasir')">Ke Kasir</button></div>
-      <div class="grid">
-        <input id="inNama" placeholder="Nama Produk & Shade">
-        <input type="number" id="inStok" placeholder="Quantity / Stok">
-        <input id="inExp" placeholder="Expired (12/2027)">
-        <input type="number" id="inModal" placeholder="Harga Modal">
-        <input type="number" id="inDist" placeholder="Harga Distributor">
-        <input type="number" id="inAgen" placeholder="Harga Agen">
-        <input type="number" id="inRes" placeholder="Harga Reseller">
-        <input type="number" id="inEcer" placeholder="Harga Eceran">
-      </div>
-      <button class="btn" style="width:100%" onclick="tambahProduk()">Simpan Barang</button>
+      <div class="grid"><input id="inNama" placeholder="Nama Produk & Shade"><input type="number" id="inStok" placeholder="Quantity / Stok"><input id="inExp" placeholder="Expired (12/2027)"><input id="inModal" placeholder="Harga Modal"><input id="inDist" placeholder="Harga Distributor"><input id="inAgen" placeholder="Harga Agen"><input id="inRes" placeholder="Harga Reseller"><input id="inEcer" placeholder="Harga Eceran"></div>
+      <button class="btn" style="width:100%" onclick="tProduk()">Simpan Barang</button>
     </div>
-    <div class="card" style="overflow-x:auto">
-      <table><thead><tr><th>Produk</th><th>Qty</th><th>Exp</th><th>Dist</th><th>Agen</th><th>Res</th><th>Ecer</th><th></th></tr></thead><tbody id="tbProduk"></tbody></table>
-    </div>
+    <div class="card" style="overflow-x:auto"><table><thead><tr><th>Produk</th><th>Qty</th><th>Exp</th><th>Dist</th><th>Agen</th><th>Res</th><th>Ecer</th><th></th></tr></thead><tbody id="tbProduk"></tbody></table></div>
   </div>
-
   <div id="p-mitra" class="hide">
-    <div class="card">
-      <strong>Tambah Mitra</strong>
-      <div class="grid" style="margin-top:8px">
-        <input id="mNama" placeholder="Nama Mitra">
-        <select id="mLvl"><option value="dist">Distributor</option><option value="agen">Agen</option><option value="res">Reseller</option></select>
-        <input id="mWa" placeholder="No WA (628xxx)">
-        <input id="mKota" placeholder="Kota">
-      </div>
-      <button class="btn" style="width:100%" onclick="tambahMitra()">Simpan Mitra</button>
-    </div>
+    <div class="card"><strong>Tambah Mitra</strong><div class="grid" style="margin-top:8px"><input id="mNama" placeholder="Nama Mitra"><select id="mLvl"><option value="dist">Distributor</option><option value="agen">Agen</option><option value="res">Reseller</option></select><input id="mWa" placeholder="No WA (628xxx)"><input id="mKota" placeholder="Kota"></div><button class="btn" style="width:100%" onclick="tMitra()">Simpan Mitra</button></div>
     <div class="card"><table><thead><tr><th>Nama</th><th>Level</th><th>WA</th><th></th></tr></thead><tbody id="tbMitra"></tbody></table></div>
   </div>
-
   <div id="p-laporan" class="hide">
-    <div class="card">
-      <div class="row"><span>Total Omzet:</span><strong id="omzet">Rp 0</strong></div>
-      <div class="row"><span>Laba Bersih:</span><strong id="laba" style="color:#16a34a">Rp 0</strong></div>
-    </div>
+    <div class="card"><div class="row"><span>Total Omzet:</span><strong id="omzet">Rp 0</strong></div><div class="row"><span>Laba Bersih:</span><strong id="laba" style="color:#16a34a">Rp 0</strong></div></div>
     <div class="card" style="overflow-x:auto"><table><thead><tr><th>Nota</th><th>Jalur</th><th>Waktu</th><th>Pembeli</th><th>Total</th><th>Metode</th></tr></thead><tbody id="tbSales"></tbody></table></div>
   </div>
-
   <div id="p-toko" class="hide">
-    <div class="card">
-      <strong>Identitas Toko di Struk</strong>
-      <div class="grid" style="margin-top:8px">
-        <input id="sNama" placeholder="Nama Toko">
-        <input id="sHp" placeholder="No HP Toko">
-      </div>
-      <input id="sAlamat" placeholder="Alamat Toko" style="margin-bottom:8px">
-      <button class="btn" style="width:100%" onclick="simpanToko()">Simpan Profil</button>
-    </div>
-  </div>
-</div>
-<script>
-function getDB(k, d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
-function setDB(k, v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-
-var toko = getDB("tk_data", {nama:"RN BEAUTY STORE", alamat:"Jl. Raya Utama No. 12", hp:"0812-3456-7890"});
-var barang = getDB("tk_brg", [
-  {id:1, nama:"Matte Lip Cream 03", stok:50, exp:"12/2027", modal:45000, dist:48000, agen:52000, res:56000, ecer:62000},
-  {id:2, nama:"Niacinamide Serum", stok:35, exp:"08/2028", modal:85000, dist:90000, agen:95000, res:105000, ecer:115000}
-]);
-var mitra = getDB("tk_mtr", [
-  {id:1, nama:"Toko Cantik Abadi", lvl:"dist", wa:"62812000111", kota:"Bandung"},
-  {id:2, nama:"Rina Beauty", lvl:"agen", wa:"62857000222", kota:"Sukabumi"}
-]);
-var sales = getDB("tk_sls", []);
-var cart = [], lastTrx = null, btChar = null;
-
-function rp(n){return "Rp " + Number(n||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")}
-function tglIndo(){
-  var d=new Date(), h=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"][d.getDay()],
-  b=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"][d.getMonth()];
-  return h+", "+d.getDate()+" "+b+" "+d.getFullYear()+" ("+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+")";
-}
-function simpanSemua(){setDB("tk_data",toko);setDB("tk_brg",barang);setDB("tk_mtr",mitra);setDB("tk_sls",sales)}
-
-function tab(t){
-  ["kasir","produk","mitra","laporan","toko"].forEach(function(x){
-    document.getElementById("p-"+x).classList.add("hide");
-    document.getElementById("b-"+x).classList.remove("active");
-  });
-  document.getElementById("p-"+t).classList.remove("hide");
-  document.getElementById("b-"+t).classList.add("active");
-  render();
-}
-
-function cekChannel(){
-  var ch=document.getElementById("kChannel").value;
-  var isOnline=(ch!=="Toko Offline");
-  document.getElementById("noResi").classList.toggle("hide",!isOnline);
-  if(isOnline){
-    document.getElementById("metode").value="Saldo Marketplace";
-    cekMetode();
-  }
-}
-
-function pilihMitra(){
-  var id=document.getElementById("kMitra").value;
-  var m=mitra.find(function(x){return x.id==id});
-  document.getElementById("kLevel").value=m?m.lvl:"ecer";
-  renderKasir();renderCart();
-}
-
-function renderKasir(){
-  var q=document.getElementById("cari").value.toLowerCase(), lvl=document.getElementById("kLevel").value, el=document.getElementById("listKasir");
-  el.innerHTML="";
-  barang.filter(function(b){return b.nama.toLowerCase().indexOf(q)!==-1}).forEach(function(b){
-    el.innerHTML+='<div class="item"><div><strong>'+b.nama+'</strong><br><small>Stok: '+b.stok+' | Exp: '+b.exp+' | <b>'+rp(b[lvl])+'</b></small></div><button class="btn" onclick="addCart('+b.id+')">+ Pilih</button></div>';
-  });
-}
-
-function addCart(id){
-  var b=barang.find(function(x){return x.id===id});
-  if(!b||b.stok<=0)return alert("Stok habis!");
-  var c=cart.find(function(x){return x.id===id});
-  if(c){if(c.qty>=b.stok)return alert("Stok mentok!");c.qty++}else{cart.push({id:id,qty:1})}
-  renderCart();
-}
-
-function ubahQty(i,d){
-  var c=cart[i], b=barang.find(function(x){return x.id===c.id});
-  if(c.qty+d<=0)cart.splice(i,1);
-  else if(c.qty+d>b.stok)return alert("Stok mentok!");
-  else c.qty+=d;
-  renderCart();
-}
-
-function renderCart(){
-  var lvl=document.getElementById("kLevel").value, el=document.getElementById("listCart");
-  if(!cart.length){el.innerHTML="Keranjang kosong.";document.getElementById("totBayar").innerText="Rp 0";hitungKembali();return}
-  var tot=0; el.innerHTML="";
-  cart.forEach(function(c,i){
-    var b=barang.find(function(x){return x.id===c.id}), sub=b[lvl]*c.qty; tot+=sub;
-    el.innerHTML+='<div class="row"><div><b>'+b.nama+'</b><br><small>'+rp(b[lvl])+'</small></div><div><button class="qbtn" onclick="ubahQty('+i+',-1)">-</button> <b>'+c.qty+'</b> <button class="qbtn" onclick="ubahQty('+i+',1)">+</button> <b>'+rp(sub)+'</b></div></div>';
-  });
-  document.getElementById("totBayar").innerText=rp(tot);
-  hitungKembali();
-}
-
-function cekMetode(){
-  var m=document.getElementById("metode").value;
-  document.getElementById("uang").classList.toggle("hide",m!=="Tunai");
-  document.getElementById("bank").classList.toggle("hide",m!=="Transfer Bank");
-  hitungKembali();
-}
-
-function getTot(){
-  var lvl=document.getElementById("kLevel").value;
-  return cart.reduce(function(s,c){return s+(barang.find(function(x){return x.id===c.id})[lvl]*c.qty)},0);
-}
-
-function hitungKembali(){
-  var tot=getTot(), m=document.getElementById("metode").value, u=Number(document.getElementById("uang").value||0), el=document.getElementById("infoKembali");
-  if(m==="Tunai"){var k=u-tot; el.innerText=k>=0?"Kembalian: "+rp(k):"Kurang: "+rp(Math.abs(k))}
-  else{el.innerText="Bayar via "+m}
-}
-
-function bayar(){
-  if(!cart.length)return alert("Pilih barang dulu!");
-  var tot=getTot(), m=document.getElementById("metode").value, u=Number(document.getElementById("uang").value||0), bk=document.getElementById("bank").value||"Bank";
-  if(m==="Tunai"&&u<tot)return alert("Uang tunai kurang!");
-  var ch=document.getElementById("kChannel").value, resi=document.getElementById("noResi").value;
-  var lvl=document.getElementById("kLevel").value, mid=document.getElementById("kMitra").value, mt=mitra.find(function(x){return x.id==mid});
-  var laba=0, items=cart.map(function(c){
-    var b=barang.find(function(x){return x.id===c.id}); b.stok-=c.qty;
-    var h=b[lvl]; laba+=(h-b.modal)*c.qty;
-    return {nama:b.nama,qty:c.qty,harga:h,sub:h*c.qty};
-  });
-  var ketJalur=resi?ch+" ("+resi+")":ch;
-  lastTrx={nota:"INV-"+(sales.length+1),jalur:ketJalur,waktu:tglIndo(),pembeli:mt?mt.nama:"Umum",wa:mt?mt.wa:"",lvl:lvl.toUpperCase(),items:items,tot:tot,laba:laba,metode:m==="Transfer Bank"?"Transfer ("+bk+")":m,uang:u,kembali:u-tot};
-  sales.unshift(lastTrx); cart=[]; document.getElementById("uang").value=""; document.getElementById("noResi").value="";
-  simpanSemua(); render();
-  document.getElementById("boxStruk").classList.remove("hide"); tampilStruk();
-}
-
-function buatTeksStruk(t,w){
-  var g="-".repeat(w), s=toko.nama.toUpperCase()+"\n"+toko.alamat+"\nHP: "+toko.hp+"\n"+g+"\nNota: "+t.nota+"\nJalur: "+t.jalur+"\n"+t.waktu+"\nPembeli: "+t.pembeli+" ("+t.lvl+")\n"+g+"\n";
-  t.items.forEach(function(i){s+=i.nama+"\n "+i.qty+" x "+i.harga+" = "+i.sub+"\n"});
-  s+=g+"\nTOTAL: "+rp(t.tot)+"\nMetode: "+t.metode+"\n";
-  if(t.metode==="Tunai")s+="Tunai: "+rp(t.uang)+"\nKembali: "+rp(t.kembali)+"\n";
-  return s+g+"\nTerima kasih!\n\n";
-}
-
-function tampilStruk(){if(lastTrx)document.getElementById("areaStruk").innerText=buatTeksStruk(lastTrx,Number(document.getElementById("lebar").value))}
-function kirimWA(){if(lastTrx)window.open("https://wa.me"+(lastTrx.wa||"").replace(/[^0-9]/g,"")+"?text="+encodeURIComponent(buatTeksStruk(lastTrx,32)),"_blank")}
-
-async function konekBT(){
-  if(!navigator.bluetooth)return alert("Gunakan Google Chrome untuk Bluetooth!");
-  try{
-    var d=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:["000018f0-0000-1000-8000-00805f9b34fb"]});
-    var sv=await d.gatt.connect(), sr=await sv.getPrimaryService("000018f0-0000-1000-8000-00805f9b34fb");
-    btChar=await sr.getCharacteristic("00002af1-0000-1000-8000-00805f9b34fb");
-    document.getElementById("stBT").innerText="Printer BT: Terhubung ("+d.name+")";
-  }catch(e){alert("Gagal BT: "+e.message)}
-}
-
-async function cetakBT(){
-  if(!btChar)return alert("Hubungkan printer BT dulu!");
-  var data=new TextEncoder().encode("\x1B\x40"+buatTeksStruk(lastTrx,Number(document.getElementById("lebar").value))+"\n\n\n");
-  for(var i=0;i<data.length;i+=100)await btChar.writeValue(data.slice(i,i+100));
-  alert("Terkirim ke printer!");
-}
-
-function tambahProduk(){
-  var n=document.getElementById("inNama").value; if(!n)return alert("Isi nama barang!");
-  barang.push({id:Date.now(),nama:n,stok:Number(document.getElementById("inStok").value||0),exp:document.getElementById("inExp").value||"-",modal:Number(document.getElementById("inModal").value||0),dist:Number(document.getElementById("inDist").value||0),agen:Number(document.getElementById("inAgen").value||0),res:Number(document.getElementById("inRes").value||0),ecer:Number(document.getElementById("inEcer").value||0)});
-  ["inNama","inStok","inExp","inModal","inDist","inAgen","inRes","inEcer"].forEach(function(x){document.getElementById(x).value=""});
-  simpanSemua(); render(); alert("Barang tersimpan!");
-}
-
-function tambahMitra(){
-  var n=document.getElementById("mNama").value; if(!n)return alert("Isi nama mitra!");
-  mitra.push({id:Date.now(),nama:n,lvl:document.getElementById("mLvl").value,wa:document.getElementById("mWa").value,kota:document.getElementById("mKota").value});
-  ["mNama","mWa","mKota"].forEach(function(x){document.getElementById(x).value=""});
-  simpanSemua(); render();
-}
-
-function simpanToko(){
-  toko.nama=document.getElementById("sNama").value||toko.nama;
-  toko.hp=document.getElementById("sHp").value||toko.hp;
-  toko.alamat=document.getElementById("sAlamat").value||toko.alamat;
-  simpanSemua(); render(); alert("Profil disimpan!");
-}
-
-function render(){
-  document.getElementById("tNama").innerText=toko.nama;
-  document.getElementById("tTgl").innerText=tglIndo();
-  document.getElementById("sNama").value=toko.nama;
-  document.getElementById("sHp").value=toko.hp;
-  document.getElementById("sAlamat").value=toko.alamat;
-  var sm=document.getElementById("kMitra"), cur=sm.value;
-  sm.innerHTML='<option value="">Umum (Eceran)</option>';
-  mitra.forEach(function(m){sm.innerHTML+='<option value="'+m.id+'">'+m.nama+' ('+m.lvl.toUpperCase()+')</option>'});
-  sm.value=cur;
-  renderKasir(); renderCart();
-  var tp=document.getElementById("tbProduk"); tp.innerHTML="";
-    barang.forEach(function(b,i){tp.innerHTML+='<tr><td>'+b.nama+'</td><td>'+b.stok+'</td><td>'+b.exp+'</td><td>'+rp(b.dist)+'</td><td>'+rp(b.agen)+'</td><td>'+rp(b.res)+'</td><td>'+rp(b.ecer)+'</td><td><button onclick="barang.splice('+i+',1);simpanSemua();render()" style="color:red;border:none;background:none">X</button></td></tr>'});
-  var tm=document.getElementById("tbMitra"); tm.innerHTML="";
-  mitra.forEach(function(m,i){tm.innerHTML+='<tr><td>'+m.nama+'</td><td>'+m.lvl.toUpperCase()+'</td><td>'+m.wa+'</td><td><button onclick="mitra.splice('+i+',1);simpanSemua();render()" style="color:red;border:none;background:none">X</button></td></tr>'});
-  var ts=document.getElementById("tbSales"), omz=0, lb=0; ts.innerHTML="";
-  sales.forEach(function(s){omz+=s.tot;lb+=s.laba;ts.innerHTML+='<tr><td>'+s.nota+'</td><td>'+s.jalur+'</td><td>'+s.waktu+'</td><td>'+s.pembeli+'</td><td>'+rp(s.tot)+'</td><td>'+s.metode+'</td></tr>'});
-  document.getElementById("omzet").innerText=rp(omz);
-  document.getElementById("laba").innerText=rp(lb);
-}
-render();
-</script>
-</body>
-</html>
+    
